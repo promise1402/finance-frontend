@@ -102,6 +102,7 @@ const expenseSlice = createSlice({
     initialState,
     reducers: {
         clearExpenseError(state) { state.error = null; },
+        resetExpenses() { return initialState; },
     },
     extraReducers: (builder) => {
 
@@ -155,7 +156,7 @@ const expenseSlice = createSlice({
     },
 });
 
-export const { clearExpenseError } = expenseSlice.actions;
+export const { clearExpenseError, resetExpenses } = expenseSlice.actions;
 
 export const selectExpenses        = (state: { expenses: ExpenseState }) => state.expenses.items;
 export const selectExpensesLoading = (state: { expenses: ExpenseState }) => state.expenses.loading;

@@ -64,6 +64,9 @@ const summarySlice = createSlice({
             state.range = action.payload.range;
             state.anchor = action.payload.anchor;
         },
+        resetSummary() {
+            return { ...initialState, anchor: new Date().toISOString() };
+        },
     },
     extraReducers: (builder) => {
         builder
@@ -73,7 +76,7 @@ const summarySlice = createSlice({
     },
 });
 
-export const { setRangeAndAnchor } = summarySlice.actions;
+export const { setRangeAndAnchor, resetSummary } = summarySlice.actions;
 
 export const selectSummaryData = (s: { summary: SummaryState }) => s.summary.data;
 export const selectSummaryRange = (s: { summary: SummaryState }) => s.summary.range;

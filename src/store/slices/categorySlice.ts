@@ -82,6 +82,9 @@ const categorySlice = createSlice({
         clearCategoryError(state) {
             state.error = null;
         },
+        resetCategories() {
+            return initialState;
+        },
     },
     extraReducers: builder => {
 
@@ -136,7 +139,7 @@ const categorySlice = createSlice({
     },
 });
 
-export const { clearCategoryError } = categorySlice.actions;
+export const { clearCategoryError, resetCategories } = categorySlice.actions;
 
 // Selectors
 export const selectCategories = (state: { categories: CategoryState }) => state.categories.items;

@@ -10,6 +10,7 @@ import Dashboard from './pages/dashboard';
 import Categories from './pages/categories';
 import Expenses from './pages/expenses';
 import Summary from './pages/summary';
+import Settings from './pages/settings';
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
             <Route path="/categories" element={<Categories />} />
             <Route path="/expenses" element={<Expenses />} />
             <Route path="/summary" element={<Summary />} />
+            <Route path="/settings" element={<Settings />} />
           </Route>
         </Route>
 
