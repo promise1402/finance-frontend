@@ -43,10 +43,16 @@ export default function Sidebar({ isOpen, onOpen, onClose }: SidebarProps) {
         : 'Jan 2024';
 
     const activePath = location.pathname;
-    const activeLabel = navItems.find(n => n.path === activePath)?.label ?? 'Dashboard';
+    const activeLabel = navItems.find(n => n.path === activePath)?.label
+        ?? (activePath === '/settings' ? 'Settings' : 'Dashboard');
 
     const handleNav = (path: NavPath) => {
         navigate(path);
+        onClose();
+    };
+
+    const handleSettings = () => {
+        navigate('/settings');
         onClose();
     };
 
@@ -153,7 +159,7 @@ export default function Sidebar({ isOpen, onOpen, onClose }: SidebarProps) {
                                 <span>Joined {joinedDate}</span>
                             </div>
                             <Separator className={`${t.popoverSep} my-1`} />
-                            <Button variant="ghost" size="sm" className={`w-full justify-start gap-2 h-8 text-xs ${t.popoverItem}`}>
+                            <Button variant="ghost" size="sm" onClick={handleSettings} className={`w-full justify-start gap-2 h-8 text-xs ${t.popoverItem}`}>
                                 <Settings className="w-3.5 h-3.5" /> Settings
                             </Button>
                             <Separator className={`${t.popoverSep} my-1`} />

@@ -50,6 +50,7 @@ export const AppStrings = {
         categories: { description: 'Manage your expense categories.' },
         expenses: { description: 'Track and manage all your expenses.' },
         summary: { description: 'A full overview of your financial activity.' },
+        settings: { description: 'Manage your account settings.' },
     },
 } as const;
 
@@ -142,6 +143,27 @@ export const summaryStrings = {
     // Period bar
     expense: 'expense',
     expenses: 'expenses',
+} as const;
+
+export const settingsStrings = {
+    pageDesc: 'Manage your account settings.',
+    accountTitle: 'Account',
+    usernameLabel: 'Username',
+    emailLabel: 'Email',
+    joinedLabel: 'Joined',
+    dangerTitle: 'Danger zone',
+    dangerDesc: 'Permanently delete your account and all associated data, including categories and expenses.',
+    deleteBtn: 'Delete account',
+    deleteTitle: 'Delete account',
+    deleteDesc: 'This will permanently delete your account, all categories, and all expenses. This cannot be undone.',
+    confirmLabel: 'Type your username to confirm',
+    confirmPlaceholder: 'Enter your username',
+    deleteConfirm: 'Delete account',
+    deleteCancel: 'Cancel',
+    deletingBtn: 'Deleting…',
+    successTitle: 'Account deleted',
+    successDesc: 'Your account and all data have been permanently removed.',
+    deleteError: 'Failed to delete account.',
 } as const;
 
 export const dashboardStrings = {

@@ -36,7 +36,8 @@ export default function Layout() {
     const [categoryOpen, setCategoryOpen] = useState(false);
     const [loading, setLoading] = useState(false);
 
-    const activeLabel = navItems.find(n => n.path === location.pathname)?.label ?? 'Dashboard';
+    const activeLabel = navItems.find(n => n.path === location.pathname)?.label
+        ?? (location.pathname === '/settings' ? 'Settings' : 'Dashboard');
 
     // Expense
     const handleExpenseSubmit = async (data: ExpenseFormValues) => {

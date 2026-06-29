@@ -1,8 +1,16 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import api from '@/services/api';
 
+export interface User {
+    _id: string;
+    username: string;
+    email: string;
+    createdAt?: string;
+    avatarUrl?: string;
+}
+
 export interface AuthState {
-    user: any | null;
+    user: User | null;
     isAuthenticated: boolean;
     loading: boolean;
     error: string | null;
@@ -53,6 +61,20 @@ export const registerUser = createAsyncThunk(
     }
 );
 
+export const deleteUser = createAsyncThunk(
+    'auth/deleteUser',
+    async (id: string, { rejectWithValue }) => {
+        try {
+            await api.delete(`/users/${id}`);
+            return id;
+        } catch (err: any) {
+            return rejectWithValue(
+                err?.response?.data?.message ?? 'Failed to delete account.'
+            );
+        }
+    }
+);
+
 // Slice
 
 const authSlice = createSlice({
@@ -87,6 +109,20 @@ const authSlice = createSlice({
             .addCase(registerUser.pending, (state) => { state.loading = true; state.error = null; })
             .addCase(registerUser.fulfilled, (state) => { state.loading = false; })
             .addCase(registerUser.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload as string;
+            });
+
+        // Delete account
+        builder
+            .addCase(deleteUser.pending, (state) => { state.loading = true; state.error = null; })
+            .addCase(deleteUser.fulfilled, (state) => {
+                state.loading = false;
+                state.user = null;
+                state.isAuthenticated = false;
+                localStorage.removeItem('user');
+            })
+            .addCase(deleteUser.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload as string;
             });
